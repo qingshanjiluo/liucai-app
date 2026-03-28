@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp.Views.HomePage"
+             Title="发现">
+    <Grid RowDefinitions="Auto, *, Auto">
+        <!-- 顶部模式切换 -->
+        <Grid Grid.Row="0" Padding="10" ColumnDefinitions="*, *">
+            <Button x:Name="CardModeButton" Text="卡片匹配" BackgroundColor="LightGray" 
+                    Clicked="OnModeButtonClicked" CommandParameter="Card"/>
+            <Button x:Name="ListModeButton" Text="推荐列表" BackgroundColor="LightGray" 
+                    Clicked="OnModeButtonClicked" CommandParameter="List" Grid.Column="1"/>
+        </Grid>
+
+        <!-- 卡片匹配模式 -->
+        <Grid x:Name="CardModePanel" Grid.Row="1" IsVisible="True">
+            <CarouselView x:Name="CardsCarousel" ItemsSource="{Binding Cards}" 
+                          Loop="False" PeekAreaInsets="50">
+                <CarouselView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="20" Padding="0" CornerRadius="20" BackgroundColor="White"
+                               HasShadow="True">
+                            <Grid RowDefinitions="Auto, *, Auto">
+                                <!-- 卡片顶部：用户信息 -->
+                                <Grid Grid.Row="0" Padding="15" ColumnDefinitions="Auto, *">
+                                    <Frame WidthRequest="50" HeightRequest="50" CornerRadius="25" Padding="0" HasShadow="False">
+                                        <Image Source="dotnet_bot.png" Aspect="AspectFill"/>
+                                    </Frame>
+                                    <VerticalStackLayout Grid.Column="1" Padding="10,0">
+                                        <Label Text="{Binding Name}" FontSize="18" FontAttributes="Bold"/>
+                                        <Label Text="{Binding Age}岁 · {Binding Distance}" FontSize="12" TextColor="Gray"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <!-- 卡片中部：意图信息 -->
+                                <VerticalStackLayout Grid.Row="1" Padding="15" Spacing="10">
+                                    <Label Text="{Binding IntentTitle}" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                    <Label Text="{Binding IntentDescription}" FontSize="14" TextColor="Gray" HorizontalOptions="Center"/>
+                                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                                        <Label Text="{Binding IntentType}" FontSize="12" BackgroundColor="LightBlue" Padding="5"/>
+                                        <Label Text="{Binding Tags}" FontSize="12" BackgroundColor="LightGreen" Padding="5"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                                <!-- 卡片底部：匹配度和操作提示 -->
+                                <Grid Grid.Row="2" Padding="15" ColumnDefinitions="*, *">
+                                    <Label Text="{Binding MatchRate}" FontSize="16" TextColor="Green" VerticalOptions="Center"/>
+                                    <Label Text="右滑感兴趣 · 左滑不感兴趣" FontSize="12" TextColor="Gray" Grid.Column="1" HorizontalOptions="End"/>
+                                </Grid>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+        </Grid>
+
+        <!-- 推荐列表模式 -->
+        <CollectionView x:Name="ListModePanel" Grid.Row="1" IsVisible="False" ItemsSource="{Binding Cards}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="10" Padding="15" BackgroundColor="White" CornerRadius="10">
+                        <Grid ColumnDefinitions="Auto, *">
+                            <Frame WidthRequest="60" HeightRequest="60" CornerRadius="30" Padding="0" HasShadow="False">
+                                <Image Source="dotnet_bot.png" Aspect="AspectFill"/>
+                            </Frame>
+                            <VerticalStackLayout Grid.Column="1" Padding="10">
+                                <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold"/>
+                                <Label Text="{Binding IntentDescription}" FontSize="14" TextColor="Gray"/>
+                                <Label Text="匹配度: {Binding MatchRate}" FontSize="12" TextColor="Green"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- 底部操作按钮 -->
+        <Grid Grid.Row="2" Padding="20" ColumnDefinitions="*, *, *">
+            <Button Text="不感兴趣" BackgroundColor="LightGray" TextColor="Black" 
+                    Clicked="OnDislikeClicked" Grid.Column="0"/>
+            <Button Text="超级喜欢" BackgroundColor="Red" TextColor="White" 
+                    Clicked="OnSuperLikeClicked" Grid.Column="1"/>
+            <Button Text="感兴趣" BackgroundColor="Green" TextColor="White" 
+                    Clicked="OnLikeClicked" Grid.Column="2"/>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp.Views.ChatDetailPage"
+             Title="聊天详情">
+    <Grid RowDefinitions="Auto, *, Auto">
+        <!-- 顶部聊天对象信息 -->
+        <Grid Grid.Row="0" Padding="10" BackgroundColor="LightGray" ColumnDefinitions="Auto, *, Auto">
+            <Button Text="←" Clicked="OnBackClicked" />
+            <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                <Label Text="{Binding ChatWithName}" FontSize="18" FontAttributes="Bold"/>
+                <Label Text="在线" FontSize="12" TextColor="Green"/>
+            </VerticalStackLayout>
+            <Button Text="..." Grid.Column="2" />
+        </Grid>
+
+        <!-- 消息区域 -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Messages}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10">
+                        <!-- 对方消息 -->
+                        <Frame IsVisible="{Binding IsFromOther}" 
+                               BackgroundColor="LightGray" 
+                               CornerRadius="10" 
+                               Padding="15"
+                               HorizontalOptions="Start"
+                               MaximumWidthRequest="300">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Content}" FontSize="14"/>
+                                <Label Text="{Binding Time}" FontSize="10" TextColor="Gray" HorizontalOptions="End"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                        
+                        <!-- 我的消息 -->
+                        <Frame IsVisible="{Binding IsFromMe}" 
+                               BackgroundColor="LightBlue" 
+                               CornerRadius="10" 
+                               Padding="15"
+                               HorizontalOptions="End"
+                               MaximumWidthRequest="300">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Content}" FontSize="14"/>
+                                <Label Text="{Binding Time}" FontSize="10" TextColor="Gray" HorizontalOptions="End"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- 底部输入区域 -->
+        <Grid Grid.Row="2" Padding="10" ColumnDefinitions="Auto, *, Auto, Auto">
+            <Button Text="+" BackgroundColor="LightGray" />
+            <Entry x:Name="MessageEntry" Placeholder="输入消息..." Grid.Column="1" />
+            <Button Text="🎤" BackgroundColor="LightGray" Grid.Column="2" />
+            <Button Text="发送" BackgroundColor="Blue" TextColor="White" Grid.Column="3"
+                    Clicked="OnSendClicked"/>
+        </Grid>
+    </Grid>
+</ContentPage>

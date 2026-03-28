@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiApp.Views"
+    Title="六彩交友">
+
+    <TabBar>
+        <ShellContent Title="首页" Icon="home.png" Route="HomePage">
+            <ShellContent.ContentTemplate>
+                <DataTemplate>
+                    <local:HomePage />
+                </DataTemplate>
+            </ShellContent.ContentTemplate>
+        </ShellContent>
+        <ShellContent Title="聊天" Icon="chat.png" Route="ChatPage">
+            <ShellContent.ContentTemplate>
+                <DataTemplate>
+                    <local:ChatPage />
+                </DataTemplate>
+            </ShellContent.ContentTemplate>
+        </ShellContent>
+        <ShellContent Title="个人中心" Icon="person.png" Route="ProfilePage">
+            <ShellContent.ContentTemplate>
+                <DataTemplate>
+                    <local:ProfilePage />
+                </DataTemplate>
+            </ShellContent.ContentTemplate>
+        </ShellContent>
+        <ShellContent Title="房源" Icon="house.png" Route="HousingPage">
+            <ShellContent.ContentTemplate>
+                <DataTemplate>
+                    <local:HousingPage />
+                </DataTemplate>
+            </ShellContent.ContentTemplate>
+        </ShellContent>
+    </TabBar>
+</Shell>

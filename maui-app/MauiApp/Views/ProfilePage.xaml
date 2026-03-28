@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp.Views.ProfilePage"
+             Title="个人中心">
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+            <!-- 用户头像和信息 -->
+            <Grid ColumnDefinitions="Auto, *">
+                <Frame WidthRequest="80" HeightRequest="80" CornerRadius="40" Padding="0" HasShadow="False">
+                    <Image Source="dotnet_bot.png" Aspect="AspectFill"/>
+                </Frame>
+                <VerticalStackLayout Grid.Column="1" Padding="15,0">
+                    <Label Text="{Binding Name}" FontSize="24" FontAttributes="Bold"/>
+                    <HorizontalStackLayout Spacing="5">
+                        <Label Text="{Binding Gender}" FontSize="14" TextColor="Gray"/>
+                        <Label Text="·" FontSize="14" TextColor="Gray"/>
+                        <Label Text="{Binding Age}" FontSize="14" TextColor="Gray"/>
+                        <Label Text="岁" FontSize="14" TextColor="Gray"/>
+                    </HorizontalStackLayout>
+                    <Label Text="{Binding VIPLevel}" FontSize="12" BackgroundColor="Gold" TextColor="Black" Padding="5" HorizontalOptions="Start"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- 编辑资料按钮 -->
+            <Button Text="编辑资料" BackgroundColor="LightBlue" TextColor="Black" 
+                    Clicked="OnEditProfileClicked"/>
+
+            <!-- 统计信息 -->
+            <Frame BackgroundColor="LightGray" Padding="10" CornerRadius="10">
+                <Grid ColumnDefinitions="*, *, *">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="{Binding MatchCount}" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Text="匹配数" FontSize="12" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                        <Label Text="{Binding ChatCount}" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Text="聊天数" FontSize="12" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                        <Label Text="{Binding MatchRate}" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        <Label Text="匹配率" FontSize="12" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Frame>
+
+            <!-- 功能菜单 -->
+            <VerticalStackLayout Spacing="10">
+                <Label Text="我的功能" FontSize="16" FontAttributes="Bold"/>
+                
+                <Frame Padding="15" BackgroundColor="White" CornerRadius="10">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Label Text="📱" FontSize="20"/>
+                        <Label Text="我的匹配" Grid.Column="1" FontSize="16"/>
+                        <Label Text=">" Grid.Column="2" FontSize="20"/>
+                    </Grid>
+                </Frame>
+
+                <Frame Padding="15" BackgroundColor="White" CornerRadius="10">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Label Text="💬" FontSize="20"/>
+                        <Label Text="我的聊天" Grid.Column="1" FontSize="16"/>
+                        <Label Text=">" Grid.Column="2" FontSize="20"/>
+                    </Grid>
+                </Frame>
+
+                <Frame Padding="15" BackgroundColor="White" CornerRadius="10">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Label Text="🏠" FontSize="20"/>
+                        <Label Text="我的房源" Grid.Column="1" FontSize="16"/>
+                        <Label Text=">" Grid.Column="2" FontSize="20"/>
+                    </Grid>
+                </Frame>
+
+                <Frame Padding="15" BackgroundColor="White" CornerRadius="10">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Label Text="⭐" FontSize="20"/>
+                        <Label Text="我的收藏" Grid.Column="1" FontSize="16"/>
+                        <Label Text=">" Grid.Column="2" FontSize="20"/>
+                    </Grid>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- 设置 -->
+            <VerticalStackLayout Spacing="10">
+                <Label Text="设置" FontSize="16" FontAttributes="Bold"/>
+                
+                <Frame Padding="15" BackgroundColor="White" CornerRadius="10">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Label Text="⚙️" FontSize="20"/>
+                        <Label Text="账号设置" Grid.Column="1" FontSize="16"/>
+                        <Label Text=">" Grid.Column="2" FontSize="20"/>
+                    </Grid>
+                </Frame>
+
+                <Frame Padding="15" BackgroundColor="White" CornerRadius="10">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Label Text="🔒" FontSize="20"/>
+                        <Label Text="隐私设置" Grid.Column="1" FontSize="16"/>
+                        <Label Text=">" Grid.Column="2" FontSize="20"/>
+                    </Grid>
+                </Frame>
+
+                <Frame Padding="15" BackgroundColor="White" CornerRadius="10">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Label Text="📱" FontSize="20"/>
+                        <Label Text="通知设置" Grid.Column="1" FontSize="16"/>
+                        <Label Text=">" Grid.Column="2" FontSize="20"/>
+                    </Grid>
+                </Frame>
+
+                <Frame Padding="15" BackgroundColor="White" CornerRadius="10">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Label Text="❓" FontSize="20"/>
+                        <Label Text="帮助与反馈" Grid.Column="1" FontSize="16"/>
+                        <Label Text=">" Grid.Column="2" FontSize="20"/>
+                    </Grid>
+                </Frame>
+
+                <Frame Padding="15" BackgroundColor="White" CornerRadius="10">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
+                        <Label Text="📖" FontSize="20"/>
+                        <Label Text="关于我们" Grid.Column="1" FontSize="16"/>
+                        <Label Text=">" Grid.Column="2" FontSize="20"/>
+                    </Grid>
+                </Frame>
+            </VerticalStackLayout>
+
+            <!-- 退出登录 -->
+            <Button Text="退出登录" BackgroundColor="Red" TextColor="White" 
+                    Clicked="OnLogoutClicked" Margin="0,20"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

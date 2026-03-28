@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp.Views.ChatPage"
+             Title="聊天">
+    <Grid RowDefinitions="Auto, *, Auto">
+        <!-- 顶部搜索栏 -->
+        <Grid Grid.Row="0" Padding="10" ColumnDefinitions="*, Auto">
+            <SearchBar Placeholder="搜索聊天" />
+            <Button Text="筛选" Grid.Column="1" Margin="5,0" />
+        </Grid>
+
+        <!-- 消息列表 -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding ChatList}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="5" Padding="10" BackgroundColor="White" CornerRadius="10">
+                        <Grid ColumnDefinitions="Auto, *, Auto">
+                            <!-- 头像 -->
+                            <Frame WidthRequest="50" HeightRequest="50" CornerRadius="25" Padding="0" HasShadow="False">
+                                <Image Source="dotnet_bot.png" Aspect="AspectFill"/>
+                            </Frame>
+                            
+                            <!-- 聊天信息 -->
+                            <VerticalStackLayout Grid.Column="1" Padding="10,0">
+                                <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold"/>
+                                <Label Text="{Binding LastMessage}" FontSize="14" TextColor="Gray" 
+                                       LineBreakMode="TailTruncation" MaxLines="1"/>
+                            </VerticalStackLayout>
+                            
+                            <!-- 时间和未读消息 -->
+                            <VerticalStackLayout Grid.Column="2" HorizontalOptions="End">
+                                <Label Text="{Binding Time}" FontSize="12" TextColor="Gray"/>
+                                <Frame IsVisible="{Binding HasUnread}" BackgroundColor="Red" CornerRadius="10" 
+                                       Padding="5" HorizontalOptions="End">
+                                    <Label Text="{Binding UnreadCount}" FontSize="10" TextColor="White"/>
+                                </Frame>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- 底部导航 -->
+        <Grid Grid.Row="2" Padding="10" ColumnDefinitions="*, *, *">
+            <Button Text="消息" BackgroundColor="LightGray" TextColor="Black" />
+            <Button Text="联系人" BackgroundColor="LightGray" TextColor="Black" Grid.Column="1"/>
+            <Button Text="群聊" BackgroundColor="LightGray" TextColor="Black" Grid.Column="2"/>
+        </Grid>
+    </Grid>
+</ContentPage>

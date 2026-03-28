@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiApp.Views"
+             x:Class="MauiApp.Views.HousingPage"
+             Title="房源">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:FavoriteConverter x:Key="FavoriteConverter" />
+            <local:FavoriteTextConverter x:Key="FavoriteTextConverter" />
+            <local:FavoriteColorConverter x:Key="FavoriteColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <Grid RowDefinitions="Auto, Auto, *, Auto">
+        <!-- 顶部身份选择和搜索 -->
+        <Grid Grid.Row="0" Padding="10" ColumnDefinitions="*, Auto">
+            <Picker x:Name="RolePicker" Title="选择身份" SelectedIndex="0" SelectedIndexChanged="OnRoleSelected">
+                <Picker.Items>
+                    <x:String>租客</x:String>
+                    <x:String>房东</x:String>
+                </Picker.Items>
+            </Picker>
+            <Button Text="发布房源" BackgroundColor="Green" TextColor="White"
+                    Grid.Column="1" Margin="5,0" Clicked="OnPublishClicked"/>
+        </Grid>
+        
+        <!-- 搜索框 -->
+        <Grid Grid.Row="1" Padding="10,0,10,10" ColumnDefinitions="*, Auto">
+            <Entry Placeholder="搜索房源..." Text="{Binding SearchText}" />
+            <Button Text="搜索" BackgroundColor="Blue" TextColor="White"
+                    Grid.Column="1" Margin="5,0" Command="{Binding FilterHousingListCommand}"/>
+        </Grid>
+
+        <!-- 房源列表 -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding HousingList}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="10" Padding="0" BackgroundColor="White" CornerRadius="10" HasShadow="True">
+                        <Grid RowDefinitions="Auto, Auto, *, Auto">
+                            <!-- 房源图片和收藏按钮 -->
+                            <Grid>
+                                <Image Source="dotnet_bot.png" Aspect="AspectFill" HeightRequest="150"/>
+                                <Button Text="{Binding IsFavorite, Converter={x:Static local:FavoriteConverter.Instance}}"
+                                        BackgroundColor="Transparent" TextColor="Red" FontSize="20"
+                                        HorizontalOptions="End" VerticalOptions="Start" Margin="10"
+                                        Clicked="OnFavoriteClicked"/>
+                            </Grid>
+                            
+                            <!-- 身份标记 -->
+                            <Label Text="我的房源" IsVisible="{Binding IsMyListing}"
+                                   BackgroundColor="Green" TextColor="White" FontSize="10"
+                                   HorizontalOptions="Start" VerticalOptions="Start" Margin="10"
+                                   Padding="5"/>
+                            
+                            <!-- 房源信息 -->
+                            <VerticalStackLayout Grid.Row="2" Padding="15" Spacing="5">
+                                <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold"/>
+                                <Label Text="{Binding Location}" FontSize="14" TextColor="Gray"/>
+                                <Grid ColumnDefinitions="*, *">
+                                    <Label Text="{Binding Price}" FontSize="16" FontAttributes="Bold" TextColor="Red"/>
+                                    <Label Text="{Binding Type}" FontSize="12" BackgroundColor="LightGray" Padding="5"
+                                           Grid.Column="1" HorizontalOptions="End"/>
+                                </Grid>
+                                <Label Text="{Binding Description}" FontSize="12" TextColor="Gray" LineBreakMode="TailTruncation" MaxLines="2"/>
+                            </VerticalStackLayout>
+                            
+                            <!-- 操作按钮 -->
+                            <Grid Grid.Row="3" Padding="10" ColumnDefinitions="*, *">
+                                <Button Text="{Binding IsFavorite, Converter={x:Static local:FavoriteTextConverter.Instance}}"
+                                        BackgroundColor="{Binding IsFavorite, Converter={x:Static local:FavoriteColorConverter.Instance}}"
+                                        TextColor="Black" Clicked="OnFavoriteClicked"/>
+                                <Button Text="联系房东" BackgroundColor="Blue" TextColor="White"
+                                        Grid.Column="1" Clicked="OnContactClicked"/>
+                            </Grid>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- 底部视图切换 -->
+        <Grid Grid.Row="3" Padding="10" ColumnDefinitions="*, *">
+            <Button Text="列表视图" BackgroundColor="LightBlue" TextColor="Black" 
+                    Clicked="OnListViewClicked"/>
+            <Button Text="地图视图" BackgroundColor="LightGray" TextColor="Black" 
+                    Grid.Column="1" Clicked="OnMapViewClicked"/>
+        </Grid>
+    </Grid>
+</ContentPage>

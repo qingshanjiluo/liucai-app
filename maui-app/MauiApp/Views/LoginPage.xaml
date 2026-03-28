@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp.Views.LoginPage"
+             Title="登录注册">
+    <Grid RowDefinitions="Auto, *">
+        <Grid Grid.Row="0" Padding="20" ColumnDefinitions="*, *">
+            <Button x:Name="LoginTabButton" Text="登录" BackgroundColor="LightGray" 
+                    Clicked="OnTabButtonClicked" CommandParameter="Login"/>
+            <Button x:Name="RegisterTabButton" Text="注册" BackgroundColor="LightGray" 
+                    Clicked="OnTabButtonClicked" CommandParameter="Register" Grid.Column="1"/>
+        </Grid>
+
+        <Grid Grid.Row="1" Padding="30">
+            <!-- 登录面板 -->
+            <VerticalStackLayout x:Name="LoginPanel" Spacing="15" IsVisible="True">
+                <Image Source="dotnet_bot.png" HeightRequest="80" HorizontalOptions="Center"/>
+                <Label Text="六彩交友" FontSize="24" HorizontalOptions="Center" FontAttributes="Bold"/>
+                <Entry Placeholder="手机号" Keyboard="Telephone" x:Name="LoginPhone"/>
+                <Entry Placeholder="密码" IsPassword="True" x:Name="LoginPassword"/>
+                <Button Text="登录" BackgroundColor="#4CAF50" TextColor="White" Clicked="OnLoginClicked"/>
+                <Button Text="忘记密码" BackgroundColor="Transparent" TextColor="Gray" Clicked="OnForgotPasswordClicked"/>
+                <Label Text="或使用第三方登录" HorizontalOptions="Center" FontSize="Small"/>
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+                    <Button Text="微信" BackgroundColor="#09BB07" TextColor="White" WidthRequest="80" Clicked="OnWeChatLoginClicked"/>
+                    <Button Text="QQ" BackgroundColor="#12B7F5" TextColor="White" WidthRequest="80" Clicked="OnQQLoginClicked"/>
+                    <Button Text="IOS" BackgroundColor="Black" TextColor="White" WidthRequest="80" Clicked="OnIOSLoginClicked"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- 注册面板 -->
+            <VerticalStackLayout x:Name="RegisterPanel" Spacing="15" IsVisible="False">
+                <Image Source="dotnet_bot.png" HeightRequest="80" HorizontalOptions="Center"/>
+                <Label Text="注册新账号" FontSize="24" HorizontalOptions="Center" FontAttributes="Bold"/>
+                <Entry Placeholder="手机号" Keyboard="Telephone" x:Name="RegisterPhone"/>
+                <Button Text="获取验证码" BackgroundColor="#FF9800" TextColor="White" Clicked="OnSendVerificationClicked"/>
+                <Entry Placeholder="验证码" x:Name="RegisterCode"/>
+                <Entry Placeholder="密码（6-18位字母+数字）" IsPassword="True" x:Name="RegisterPassword"/>
+                <Entry Placeholder="确认密码" IsPassword="True" x:Name="RegisterConfirmPassword"/>
+                <Button Text="下一步" BackgroundColor="#2196F3" TextColor="White" Clicked="OnRegisterNextClicked"/>
+                <Label Text="或使用第三方注册" HorizontalOptions="Center" FontSize="Small"/>
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+                    <Button Text="微信" BackgroundColor="#09BB07" TextColor="White" WidthRequest="80" Clicked="OnWeChatRegisterClicked"/>
+                    <Button Text="QQ" BackgroundColor="#12B7F5" TextColor="White" WidthRequest="80" Clicked="OnQQRegisterClicked"/>
+                    <Button Text="IOS" BackgroundColor="Black" TextColor="White" WidthRequest="80" Clicked="OnIOSRegisterClicked"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

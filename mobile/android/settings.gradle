@@ -1,0 +1,12 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+        google()
+        maven { url("$rootDir/../node_modules/react-native/android") }
+        maven { url("$rootDir/../node_modules/@react-native/gradle-plugin") }
+    }
+}
+
+rootProject.name = 'SixColorApp'
+include ':app'

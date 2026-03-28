@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2021",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strictNullChecks": true,
+    "noImplicitAny": true,
+    "strictBindCallApply": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "paths": {
+      "@app/common/*": ["src/common/*"],
+      "@app/config/*": ["src/config/*"],
+      "@app/database/*": ["src/database/*"],
+      "@app/auth/*": ["src/auth/*"],
+      "@app/users/*": ["src/users/*"],
+      "@app/matching/*": ["src/matching/*"],
+      "@app/chat/*": ["src/chat/*"],
+      "@app/housing/*": ["src/housing/*"],
+      "@app/notifications/*": ["src/notifications/*"],
+      "@app/upload/*": ["src/upload/*"],
+      "@app/health/*": ["src/health/*"],
+      "@shared/*": ["../../shared/*"]
+    }
+  },
+  "include": ["src/**/*", "test/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
